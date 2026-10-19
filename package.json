@@ -1,0 +1,12 @@
+{
+  "name": "hmsk-vat-helper",
+  "version": "1.0.0",
+  "description": "Cross-border VAT helper for freelancers in Germany, the UK and the EU: charge VAT or not, rate, reverse charge, invoice note.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8080 --directory public"
+  }
+}

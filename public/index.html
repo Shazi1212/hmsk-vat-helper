@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT helper: reverse charge, OSS and the invoice note (DE, UK, EU)</title>
+<meta name="description" content="Do you charge VAT on a cross-border invoice? Seller in Germany, the UK or the EU: rate, reverse charge, OSS, the exact invoice note in German and English, VIES check. Runs in your browser.">
+<meta name="theme-color" content="#0B0F0C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+
+<nav class="strip" aria-label="Site">
+  <div class="in">
+    <a class="home" id="lnkHome" href="/tools/vat-helper/" data-t="back">← hmsk.life</a>
+    <span class="sp"></span>
+    <button type="button" class="lang" id="langBtn" data-t="langSwitch">DE</button>
+    <a id="lnkImprint" href="/imprint/" data-t="imprint">Imprint</a>
+    <a id="lnkPrivacy" href="/privacy/" data-t="privacy">Privacy</a>
+  </div>
+</nav>
+
+<header class="head wrap">
+  <p class="cmd"><span class="ps">$</span> vat-helper <span id="cmdArgs"></span></p>
+  <h1 data-t="h1">Do you charge VAT on this invoice?</h1>
+  <p class="sub" data-t="sub"></p>
+</header>
+
+<main class="wrap layout">
+  <form id="form" class="form" novalidate autocomplete="off">
+    <fieldset>
+      <legend data-t="sSeller">--seller</legend>
+      <label for="seller" data-t="seller">You are based in</label>
+      <select id="seller" name="seller"></select>
+      <label class="chk small-only"><input type="checkbox" id="small" name="small"> <span id="smallLbl"></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="sClient">--client</legend>
+      <label for="client" data-t="client">Your client is in</label>
+      <select id="client" name="client"></select>
+      <div role="radiogroup" aria-label="B2B / B2C" class="radios">
+        <label class="rad"><input type="radio" name="b2b" value="1"> <span data-t="b2b"></span></label>
+        <label class="rad"><input type="radio" name="b2b" value="0"> <span data-t="b2c"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="sKind">--supply</legend>
+      <div role="radiogroup" aria-labelledby="kindLbl" class="radios" id="kindGroup">
+        <span id="kindLbl" class="lbl" data-t="kind">What you sell</span>
+        <label class="rad"><input type="radio" name="kind" value="consulting"> <span data-t="kConsulting"></span></label>
+        <label class="rad"><input type="radio" name="kind" value="digital"> <span data-t="kDigital"></span></label>
+        <label class="rad"><input type="radio" name="kind" value="other"> <span data-t="kOther"></span></label>
+        <label class="rad"><input type="radio" name="kind" value="goods"> <span data-t="kGoods"></span></label>
+        <label class="rad"><input type="radio" name="kind" value="special"> <span data-t="kSpecial"></span></label>
+      </div>
+      <p class="hint" data-t="kindHint"></p>
+      <label class="chk micro-only"><input type="checkbox" id="under10k" name="under10k"> <span data-t="under10k"></span></label>
+    </fieldset>
+  </form>
+
+  <section class="result" id="result" aria-live="polite" aria-labelledby="rTitle">
+    <div class="term">
+      <div class="term__bar"><i></i><i></i><i></i><span id="rTitle" data-t="rTitle">$ vat --decide</span></div>
+      <div class="term__body">
+        <p class="err" id="err" hidden></p>
+        <p class="big" id="verdict"></p>
+        <dl class="kv">
+          <div><dt data-t="kvRate">VAT rate</dt><dd><b id="kvRate"></b></dd></div>
+          <div><dt data-t="kvRc">Reverse charge</dt><dd><b id="kvRc"></b></dd></div>
+          <div><dt data-t="kvId">Check the VAT ID</dt><dd><b id="kvId"></b></dd></div>
+        </dl>
+        <p class="note" id="idNote" hidden></p>
+
+        <div id="noteBlock">
+          <h2 class="h3" data-t="noteTitle">Note for the invoice</h2>
+          <div class="inv">
+            <div class="inv__row"><span class="inv__lang" data-t="noteDe">German</span><button type="button" class="btn btn--ghost sm" data-copy="de" data-t="copy">Copy</button></div>
+            <p class="inv__text" id="noteDe" lang="de"></p>
+            <div class="inv__row"><span class="inv__lang" data-t="noteEn">English</span><button type="button" class="btn btn--ghost sm" data-copy="en" data-t="copy">Copy</button></div>
+            <p class="inv__text" id="noteEn" lang="en"></p>
+          </div>
+          <div class="cta">
+            <button type="button" class="btn btn--ghost" data-copy="both" data-t="copyBoth">Copy both (DE + EN)</button>
+            <a class="btn btn--amber" id="lnkInvoice" href="/apps/invoice/" data-t="toInvoice">Write the invoice for free →</a>
+          </div>
+          <p class="hint" data-t="invoiceHint"></p>
+          <p class="hint flash" id="copyMsg" role="status"></p>
+        </div>
+
+        <div class="ask" id="askBlock" hidden>
+          <h2 class="h3" data-t="askTitle">Ask a Steuerberater</h2>
+          <ul id="ask"></ul>
+        </div>
+        <h2 class="h3" data-t="whyTitle">Why</h2>
+        <ul class="list" id="why"></ul>
+        <div id="todoBlock">
+          <h2 class="h3" data-t="todoTitle">What else to do</h2>
+          <ul class="list" id="todo"></ul>
+        </div>
+        <h2 class="h3" data-t="refsTitle">Sources for this result</h2>
+        <ul class="list refs" id="refs"></ul>
+      </div>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn btn--ghost sm" id="shareBtn" data-t="share">Copy share link</button>
+      <button type="button" class="btn btn--ghost sm" id="resetBtn" data-t="reset">Reset</button>
+    </div>
+  </section>
+</main>
+
+<section class="wrap sources" aria-labelledby="srcTitle">
+  <h2 id="srcTitle" class="h2" data-t="srcTitle">$ cat sources-and-assumptions.md</h2>
+  <p class="asof" id="asOf"></p>
+  <p class="disclaimer" data-t="disclaimer"></p>
+  <ul id="assumptions"></ul>
+  <details class="rates">
+    <summary data-t="ratesTitle">Standard VAT rates used</summary>
+    <table class="tbl"><tbody id="ratesTbl"></tbody></table>
+  </details>
+  <h3 class="h3" data-t="srcList">Sources</h3>
+  <ul id="sources"></ul>
+  <p class="selftest" id="selfTest"></p>
+</section>
+
+<footer class="wrap foot">
+  <p>MIT · <a id="lnkHome2" href="/tools/vat-helper/">hmsk.life</a></p>
+</footer>
+
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>
