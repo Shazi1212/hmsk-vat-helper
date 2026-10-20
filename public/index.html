@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VAT helper: reverse charge, OSS and the invoice note (DE, UK, EU)</title>
 <meta name="description" content="Do you charge VAT on a cross-border invoice? Seller in Germany, the UK or the EU: rate, reverse charge, OSS, the exact invoice note in German and English, VIES check. Runs in your browser.">
-<meta name="theme-color" content="#0B0F0C">
+<meta name="theme-color" content="#EFF1F2">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="letterpress.css?v=2">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 </nav>
 
 <header class="head wrap">
-  <p class="cmd"><span class="ps">$</span> vat-helper <span id="cmdArgs"></span></p>
+  <p class="eyebrow">VAT Helper<span id="cmdArgs" hidden></span></p>
   <h1 data-t="h1">Do you charge VAT on this invoice?</h1>
   <p class="sub" data-t="sub"></p>
 </header>
@@ -31,14 +32,14 @@
 <main class="wrap layout">
   <form id="form" class="form" novalidate autocomplete="off">
     <fieldset>
-      <legend data-t="sSeller">--seller</legend>
+      <legend data-t="sSeller">Seller</legend>
       <label for="seller" data-t="seller">You are based in</label>
       <select id="seller" name="seller"></select>
       <label class="chk small-only"><input type="checkbox" id="small" name="small"> <span id="smallLbl"></span></label>
     </fieldset>
 
     <fieldset>
-      <legend data-t="sClient">--client</legend>
+      <legend data-t="sClient">Client</legend>
       <label for="client" data-t="client">Your client is in</label>
       <select id="client" name="client"></select>
       <div role="radiogroup" aria-label="B2B / B2C" class="radios">
@@ -48,7 +49,7 @@
     </fieldset>
 
     <fieldset>
-      <legend data-t="sKind">--supply</legend>
+      <legend data-t="sKind">Supply</legend>
       <div role="radiogroup" aria-labelledby="kindLbl" class="radios" id="kindGroup">
         <span id="kindLbl" class="lbl" data-t="kind">What you sell</span>
         <label class="rad"><input type="radio" name="kind" value="consulting"> <span data-t="kConsulting"></span></label>
@@ -64,7 +65,7 @@
 
   <section class="result" id="result" aria-live="polite" aria-labelledby="rTitle">
     <div class="term">
-      <div class="term__bar"><i></i><i></i><i></i><span id="rTitle" data-t="rTitle">$ vat --decide</span></div>
+      <div class="term__bar"><span id="rTitle" data-t="rTitle">The answer</span></div>
       <div class="term__body">
         <p class="err" id="err" hidden></p>
         <p class="big" id="verdict"></p>
@@ -113,7 +114,7 @@
 </main>
 
 <section class="wrap sources" aria-labelledby="srcTitle">
-  <h2 id="srcTitle" class="h2" data-t="srcTitle">$ cat sources-and-assumptions.md</h2>
+  <h2 id="srcTitle" class="h2" data-t="srcTitle">Sources and assumptions</h2>
   <p class="asof" id="asOf"></p>
   <p class="disclaimer" data-t="disclaimer"></p>
   <ul id="assumptions"></ul>
@@ -130,6 +131,6 @@
   <p>MIT · <a id="lnkHome2" href="/tools/vat-helper/">hmsk.life</a></p>
 </footer>
 
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
