@@ -4,6 +4,8 @@ Freelancers who sell across borders never know whether to put VAT on the invoice
 
 **Use it online:** [hmsk.life/tools/vat-helper](https://hmsk.life/tools/vat-helper/) (runs in your browser, nothing is sent anywhere).
 
+[![VAT Helper: screenshot](https://hmsk.life/assets/images/tools/vat-helper.png)](https://hmsk.life/tools/vat-helper/)
+
 ## What it does
 
 - Input: seller country (Germany, UK, any other EU country), client country (EU, UK, rest of the world), business or private client, what you sell (consulting/IT services, automated digital services, other services, goods, special cases).
